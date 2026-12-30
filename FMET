@@ -172,30 +172,16 @@ read o_ext
 echo -e "───────────────────────────────────────────────"
 echo -e "\e[1;34mInput FFmpeg operation"
 echo -e "\e[1;32mContoh:" 
-echo -e "-i \$file -s 128x720 -c:v libx264 -c:a aac \$out_file \e[0;0m"
+echo -e "-s 128x720 -c:v libx264 -c:a aac \e[0;0m"
 echo -e "───────────────────────────────────────────────"
-echo -e "\e[1;34mVariable list:"
-echo -e "\e[1;32m"
-cat << 'EOF'
-$file = full path file input
-$f = file input
-$n = file input tanpa extension 
-$i_ext = Input extension
-$o_ext = Output extension 
-$out_file = full path file output
-$output = full path output directory
-$FMET_DIR = full path FMET directory di Memory Internal (/sdcard/FMET)
-EOF
-echo -e "\e[0;0m"
-echo -e "───────────────────────────────────────────────"
-read -r -a CMD_OPS
+read -r -a "CMD_OPS"
 
 # Start 
 for file in $FMET_DIR/*.$i_ext; do
 f=$(basename "$file")
 n=${f%.*}
 out_file="$output/$n.$o_ext"
-  $CMD "${CMD_OPS[@]}"
+  $CMD -i "$file" "${CMD_OPS[@]}" "$out_file"
 done
 
 # Scan media
@@ -230,7 +216,7 @@ Dalam holder output juga akan tersimpan nama_file_SSIM.log
 
 A, M, ADV, MANUAL = Mode Advanced atau Manual.
 Digunakan untuk user yang paham menggunakan FFmpeg. 
-Tanpa limitasi, tersedia juga berbagai Variable yang bisa digunakan. 
+Tanpa limitasi,
 
 D, DEBUG = Debugging
 Tambahkan di akhir untuk menampilkan full log FFmpeg. 
